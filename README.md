@@ -60,6 +60,36 @@ requirements.txt
 README.md
 ```
 
+## Example Endpoints
+
+### Restaurants
+- `GET /restaurants` – Get all restaurants  
+- `POST /restaurants` – Create a new restaurant  
+
+### Pizzas
+- `GET /pizzas` – Get all pizzas  
+- `POST /pizzas` – Create a new pizza  
+- `PUT /pizzas/{pizza_id}` – Update pizza  
+- `PATCH /pizzas/{pizza_id}` – Partially update pizza  
+- `DELETE /pizzas/{pizza_id}` – Delete pizza  
+
+### Chefs
+- `GET /chefs` – Get all chefs  
+- `POST /chefs` – Create a new chef  
+
+### Ingredients
+- `GET /ingredients` – Get all ingredients  
+
+### Reviews
+- `GET /reviews` – Get all reviews with restaurant names  
+- `POST /reviews` – Create a new review  
+
+---
+
+### Additional Endpoints
+
+- `GET /restaurants/{id}/menu` – Get full restaurant menu (pizzas with ingredients)
+
 ## What I learned 
 - Designing REST APIs using FastAPI
 - Implementing CRUD operations for multiple entities
@@ -70,3 +100,5 @@ README.md
 
 ## Notes 
 This project was built as a backend API practice project based on a technical assignment. It demonstrates core backend development skills with FastAPI, SQLAlchemy, SQLite, and relational database modeling. 
+
+
