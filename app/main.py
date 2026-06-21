@@ -133,6 +133,11 @@ def create_restaurant(restaurant: RestaurantCreate, db: Session = Depends(get_db
     db.refresh(new_restaurant)
     return new_restaurant
 
+@app.get("/restaurants", response_model=List[RestaurantResponse])
+def get_restaurants(db: Session = Depends(get_db)):
+    restaurants = db.query(models.Restaurant).all()
+    return restaurants
+
 @app.post("/pizzas", response_model=PizzaResponse, status_code=201)
 def create_pizza(pizza: PizzaCreate, db: Session = Depends(get_db)):
     restaurant = db.query(models.Restaurant).filter(
@@ -180,7 +185,7 @@ def create_chef(chef: ChefCreate, db: Session = Depends(get_db)):
     
     existing_chef = db.query(models.Chef).filter(models.Chef.restaurant_id == chef.restaurant_id).first()
 
-    if not existing_chef:
+    if existing_chef:
         raise HTTPException(status_code=404, detail="This restaurant already has a chef")
     
     new_chef = models.Chef(
@@ -208,7 +213,7 @@ def create_ingredient(ingredient: IngredientCreate, db: Session = Depends(get_db
     db.refresh(new_ingredient)
     return new_ingredient
 
-@app.get("/ingredients", response_model=IngredientResponse)
+@app.get("/ingredients", response_model=List[IngredientResponse])
 def get_ingredients(db: Session = Depends(get_db)):
     ingredients = db.query(models.Ingredient).all()
     return ingredients 
